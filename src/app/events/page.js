@@ -1,6 +1,6 @@
 // page.js
 // Path: ~/coworker/parks/src/app/events/page.js
-// Description: Public events list. Reads from unified `content` table.
+// Description: Public events list, most recent date first. Reads from unified `content` table.
 //              Uses shared formatDate from content.js for TZ-aware uniform formatting.
 //              Category badge hidden from public (re-enable when org grows).
 // ============================================================
@@ -20,7 +20,7 @@ async function getEvents() {
       .eq('type', 'event')
       .eq('status', 'published')
       .gte('start_at', new Date(new Date().getFullYear(), 0, 1).toISOString())
-      .order('start_at', { ascending: true })
+      .order('start_at', { ascending: false })   // most recent date first (reverse chronological)
     if (error) { console.error(error); return [] }
     return data ?? []
   } catch (e) { console.error(e); return [] }
